@@ -171,6 +171,168 @@
         }
     },
     {
+        "name": "Boon of the Bright Sun",
+        "type": "Epic Boon",
+        "prerequisites": [
+            {
+                "type": "config",
+                "propertyPath": "level",
+                "greaterThanOrEqualTo": [
+                    {
+                        "type": "static",
+                        "value": 19
+                    }
+                ]
+            }
+        ],
+        "aspects": {
+            "features": [
+                {
+                    "name": "Boon of the Bright Sun",
+                    "description": "<b>Daylight Presence.</b> As a Bonus Action, you radiate a 30-foot Emanation of Bright Light that is sunlight. If any of the Emanation's area overlaps with an area of Darkness created by a spell, that spell is dispelled. The Emanation lasts until you dismiss it (no action required), die, or have the Incapacitated condition.\n\n<b>Fortifying Light.</b> When your Daylight Presence is active, at the start of each of your turns, you and allies you can see in your Daylight Presence gain 10 Temporary Hit Points.",
+                    "actions": [
+                        {
+                            "name": "Daylight Presence",
+                            "actionTime": ["Bonus Action"],
+                            "range": "Self",
+                            "duration": "Indefinitely",
+                            "description": "<b>Daylight Presence.</b> As a Bonus Action, you radiate a 30-foot Emanation of Bright Light that is sunlight. If any of the Emanation's area overlaps with an area of Darkness created by a spell, that spell is dispelled. The Emanation lasts until you dismiss it (no action required), die, or have the Incapacitated condition.\n\n<b>Fortifying Light.</b> When your Daylight Presence is active, at the start of each of your turns, you and allies you can see in your Daylight Presence gain 10 Temporary Hit Points.",
+                            "challengeType": [],
+                            "type": ["buff"],
+                            "buff": {
+                                "calculation": [
+                                    {
+                                        "type": "static",
+                                        "value": "You radiate Sunlight, dispel spells that create Darkness, and give yourself and allies in the Emanation 10 Temporary Hit Points at the start of each of your turns."
+                                    }
+                                ]
+                            },
+                            "aspects": {
+                                "healthMenuAddendum": {
+                                    "calculation": [
+                                        {
+                                            "type": "static",
+                                            "value": "<b>Boon of the Bright Sun - Fortifying Light.</b> At the start of each of your turns, you and allies you can see in your 30-foot Daylight Presence Emanation gain 10 Temporary Hit Points."
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "choices": [
+            {
+                "property": "additionalStatIncrease",
+                "description": "+1 Stat Increase:",
+                "optionsSource": "CUSTOM",
+                "optionDisplayProperty": "name",
+                "choiceToAttributesMapping": {
+                    "constitution": "constitution",
+                    "wisdom": "wisdom",
+                    "charisma": "charisma"
+                },
+                "options": [
+                    {
+                        "name": "Constitution",
+                        "constitution": 1
+                    },
+                    {
+                        "name": "Wisdom",
+                        "wisdom": 1
+                    },
+                    {
+                        "name": "Charisma",
+                        "charisma": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Boon of the Iron Mind",
+        "type": "Epic Boon",
+        "prerequisites": [
+            {
+                "type": "config",
+                "propertyPath": "level",
+                "greaterThanOrEqualTo": [
+                    {
+                        "type": "static",
+                        "value": 19
+                    }
+                ]
+            }
+        ],
+        "aspects": {
+            "features": [
+                {
+                    "name": "Boon of the Bright Sun",
+                    "description": "<b>Unshakable Focus.</b> When you are maintaining Concentration on an effect, you lose Concentration only if you cast a spell or activate another effect that requires Concentration, if you have the Petrified or Unconscious condition, or if you die.",
+                    "skipConcentrationCheckOnDamage": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": true
+                            }
+                        ]
+                    },
+                    "constitutionSavingThrowAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Boon of the Iron Mind - Unshakable Focus.</b> When you are maintaining Concentration on an effect, you lose Concentration only if you cast a spell or activate another effect that requires Concentration, if you have the Petrified or Unconscious condition, or if you die."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "choices": [
+            {
+                "property": "additionalStatIncrease",
+                "description": "+1 Stat Increase:",
+                "optionsSource": "CUSTOM",
+                "optionDisplayProperty": "name",
+                "choiceToAttributesMapping": {
+                    "strength": "strength",
+                    "dexterity": "dexterity",
+                    "constitution": "constitution",
+                    "intelligence": "intelligence",
+                    "wisdom": "wisdom",
+                    "charisma": "charisma"
+                },
+                "options": [
+                    {
+                        "name": "Strength",
+                        "strength": 1
+                    },
+                    {
+                        "name": "Dexterity",
+                        "dexterity": 1
+                    },
+                    {
+                        "name": "Constitution",
+                        "constitution": 1
+                    },
+                    {
+                        "name": "Intelligence",
+                        "intelligence": 1
+                    },
+                    {
+                        "name": "Wisdom",
+                        "wisdom": 1
+                    },
+                    {
+                        "name": "Charisma",
+                        "charisma": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "name": "Defense",
         "type": "Fighting Style",
         "prerequisites": [

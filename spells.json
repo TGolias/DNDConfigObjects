@@ -3813,6 +3813,240 @@
         ]
     },
     {
+        "name": "Spirit Shroud",
+        "level": 3,
+        "school": "Necromancy",
+        "spellLists": ["Cleric", "Paladin", "Warlock", "Wizard"],
+        "castingTime": ["Bonus Action"],
+        "range": "Self",
+        "components": ["V", "S"],
+        "concentration": true,
+        "duration": "Up to 1 minute",
+        "description": "You call forth spirits of the dead, which flit around you for the spell's duration. The spirits are intangible and invulnerable.\n\nUntil the spell ends, any attack you make deals 1d8 extra damage when you hit a creature within 10 feet of you. This damage is radiant, necrotic, or cold (your choice when you cast the spell). Any creature that takes this damage can't regain hit points until the start of your next turn.\n\nIn addition, any creature of your choice that you can see that starts its turn within 10 feet of you has its speed reduced by 10 feet until the start of your next turn.\n\n<b>At Higher Levels.</b> When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d8 for every two slot levels above 3rd.",
+        "challengeType": [],
+        "type": ["buff", "debuff"],
+        "buff": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 8,
+                    "multiplier": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "slotLevel",
+                            "dividedBy": [
+                                {
+                                    "type": "static",
+                                    "value": 2
+                                }
+                            ],
+                            "roundUp": true
+                        },
+                        {
+                            "type": "static",
+                            "value": -1
+                        }
+                    ]
+                },
+                {
+                    "type": "static",
+                    "value": " extra "
+                },
+                {
+                    "type": "parameter",
+                    "propertyPath": "userInput.damageType"
+                },
+                {
+                    "type": "static",
+                    "value": " damage when you hit a creature within 10 feet of you."
+                }
+            ]
+        },
+        "debuff": {
+            "calculation": [
+                {
+                    "type": "static",
+                    "value": "Any creature that takes the extra damage from this spell can't regain hit points until the start of your next turn.\n\nAny creature of your choice that you can see that starts its turn within 10 feet of you has its speed reduced by 10 feet until the start of your next turn."
+                }
+            ]
+        },
+        "userInput": [
+            {
+                "name": "damageType",
+                "displayName": "Damage Type to deal:",
+                "type": "selectList",
+                "values": [
+                    {
+                        "type": "static",
+                        "value": ["Cold", "Necrotic", "Radiant"]
+                    }
+                ]
+            }
+        ],
+        "aspects": {
+            "weaponDamageAdditional": {
+                "calculation": [
+                    {
+                        "type": "multiple-if",
+                        "cases": [
+                            {
+                                "if": [
+                                    {
+                                        "type": "parameter",
+                                        "propertyPath": "playerConfigForObject.userInput.damageType",
+                                        "equals": [
+                                            {
+                                                "type": "static",
+                                                "value": "Cold"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "then": [
+                                    {
+                                        "type": "dieRoll",
+                                        "value": 8,
+                                        "multiplier": [
+                                            {
+                                                "type": "parameter",
+                                                "propertyPath": "slotLevel",
+                                                "dividedBy": [
+                                                    {
+                                                        "type": "static",
+                                                        "value": 2
+                                                    }
+                                                ],
+                                                "roundUp": true
+                                            },
+                                            {
+                                                "type": "static",
+                                                "value": -1
+                                            }
+                                        ],
+                                        "diceType": "Cold"
+                                    }
+                                ]
+                            },
+                            {
+                                "if": [
+                                    {
+                                        "type": "parameter",
+                                        "propertyPath": "playerConfigForObject.userInput.damageType",
+                                        "equals": [
+                                            {
+                                                "type": "static",
+                                                "value": "Necrotic"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "then": [
+                                    {
+                                        "type": "dieRoll",
+                                        "value": 8,
+                                        "multiplier": [
+                                            {
+                                                "type": "parameter",
+                                                "propertyPath": "slotLevel",
+                                                "dividedBy": [
+                                                    {
+                                                        "type": "static",
+                                                        "value": 2
+                                                    }
+                                                ],
+                                                "roundUp": true
+                                            },
+                                            {
+                                                "type": "static",
+                                                "value": -1
+                                            }
+                                        ],
+                                        "diceType": "Necrotic"
+                                    }
+                                ]
+                            },
+                            {
+                                "then": [
+                                    {
+                                        "type": "dieRoll",
+                                        "value": 8,
+                                        "multiplier": [
+                                            {
+                                                "type": "parameter",
+                                                "propertyPath": "slotLevel",
+                                                "dividedBy": [
+                                                    {
+                                                        "type": "static",
+                                                        "value": 2
+                                                    }
+                                                ],
+                                                "roundUp": true
+                                            },
+                                            {
+                                                "type": "static",
+                                                "value": -1
+                                            }
+                                        ],
+                                        "diceType": "Radiant"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "allAttackAddendum": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Spirit Shroud.</b> Your attacks deal "
+                    },
+                    {
+                        "type": "dieRoll",
+                        "value": 8,
+                        "multiplier": [
+                            {
+                                "type": "parameter",
+                                "propertyPath": "slotLevel",
+                                "dividedBy": [
+                                    {
+                                        "type": "static",
+                                        "value": 2
+                                    }
+                                ],
+                                "roundUp": true
+                            },
+                            {
+                                "type": "static",
+                                "value": -1
+                            }
+                        ]
+                    },
+                    {
+                        "type": "static",
+                        "value": " extra "
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "playerConfigForObject.userInput.damageType"
+                    },
+                    {
+                        "type": "static",
+                        "value": " damage when you hit a creature within 10 feet of you. Any creature that takes this damage can't regain hit points until the start of your next turn."
+                    }
+                ]
+            },
+            "speedAddendum": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Spirit Shroud.</b> Any creature of your choice that you can see that starts its turn within 10 feet of you has its speed reduced by 10 feet until the start of your next turn."
+                    }
+                ]
+            }
+        }
+    },
+    {
         "name": "Tongues",
         "level": 3,
         "school": "Divination",
@@ -4481,6 +4715,44 @@
         ]
     },
     {
+        "name": "Dream Flight",
+        "level": 5,
+        "school": "Abjuration",
+        "spellLists": ["Sorcerer"],
+        "castingTime": ["Action"],
+        "range": "Self",
+        "components": ["V", "S"],
+        "duration": "Up to 1 minute",
+        "concentration": true,
+        "description": "You draw on the magic of the green dragonflight. For the duration, you gain the following benefits.\n\n<b>Healing Presence.</b> When you move within 5 feet of a creature, you can restore 5d4 Hit Points to that creature. A creature can regain these Hit Points only once per turn.<b>Wings.</b> You sprout spectral wings from your back if you don't already have wings. You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks.",
+        "challengeType": [],
+        "type": ["healing"],
+        "healing": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 4,
+                    "multiplier": [
+                        {
+                            "type": "static",
+                            "value": 5
+                        }
+                    ]
+                }
+            ]
+        },
+        "aspects": {
+            "speedAddendum": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Wings.</b> You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks."
+                    }
+                ]
+            }
+        }
+    },
+    {
         "name": "Flame Strike",
         "level": 5,
         "school": "Evocation",
@@ -4799,6 +5071,61 @@
         "description": "With a touch, you revive a dead creature if it has been dead no longer than 10 days and it wasn't Undead when it died.\n\nThe creature returns to life with 1 Hit Point. This spell also neutralizes any poisons that affected the creature at the time of death.\n\nThis spell closes all mortal wounds, but it doesn't restore missing body parts. If the creature is lacking body parts or organs integral for its survival - its head, for instance - the spell automatically fails.\n\nComing back from the dead is an ordeal. The target takes a -4 penalty to D20 Tests. Every time the target finishes a Long Rest, the penalty is reduced by 1 until it becomes 0.",
         "challengeType": [],
         "type": []
+    },
+    {
+        "name": "Shattering Star",
+        "level": 5,
+        "school": "Evocation",
+        "spellLists": ["Sorcerer"],
+        "castingTime": ["Action"],
+        "range": 90,
+        "components": ["V", "S"],
+        "duration": "Instantaneous",
+        "description": "You exhale a bolt of concentrated power at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 10d8 Force damage, and it takes a -2 penalty to AC until the start of your next turn as clinging frost makes the target's exterior brittle.<b>Using a Higher-Level Spell Slot.</b> The damage increases by 1d8 for each spell slot level above 5.",
+        "challengeType": [],
+        "type": ["damage", "debuff"],
+        "damage": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 8,
+                    "multiplier": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "slotLevel"
+                        },
+                        {
+                            "type": "static",
+                            "value": 5
+                        }
+                    ],
+                    "diceType": "Force"
+                }
+            ]
+        },
+        "debuff": {
+            "calculation": [
+                {
+                    "type": "static",
+                    "value": "The target takes a -2 penalty to AC until the start of your next turn."
+                },
+                {
+                    "type": "static",
+                    "value": "\n\nTarget - "
+                },
+                {
+                    "type": "parameter",
+                    "propertyPath": "userInput.targetText"
+                }
+            ]
+        },
+        "userInput": [
+            {
+                "name": "targetText",
+                "displayName": "Who are you targeting?",
+                "type": "textField"
+            }
+        ]
     },
     {
         "name": "Telekinesis",
@@ -5819,5 +6146,64 @@
                 }
             ]
         }
+    },
+    {
+        "name": "Prismatic Wall",
+        "level": 9,
+        "school": "Abjuration",
+        "spellLists": ["Bard", "Wizard"],
+        "castingTime": ["Action"],
+        "range": 60,
+        "components": ["V", "S"],
+        "duration": "10 minutes",
+        "description": "A shimmering, multicolored plane of light forms a vertical opaque wall—up to 90 feet long, 30 feet high, and 1 inch thick - centered on a point within range. Alternatively, you shape the wall into a globe up to 30 feet in diameter centered on a point within range. The wall lasts for the duration. If you position the wall in a space occupied by a creature, the spell ends instantly without effect.\n\nThe wall sheds Bright Light within 100 feet and Dim Light for an additional 100 feet. You and creatures you designate when you cast the spell can pass through and be near the wall without harm. If another creature that can see the wall moves within 20 feet of it or starts its turn there, the creature must succeed on a Constitution saving throw or have the Blinded condition for 1 minute.\n\nThe wall consists of seven layers, each with a different color. When a creature reaches into or passes through the wall, it does so one layer at a time through all the layers. Each layer forces the creature to make a Dexterity saving throw or be affected by that layer's properties as described in the Prismatic Layers table.\n\nThe wall, which has AC 10, can be destroyed one layer at a time, in order from red to violet, by means specific to each layer. If a layer is destroyed, it is gone for the duration. Antimagic Field has no effect on the wall, and Dispel Magic can affect only the violet layer.\n\n<b>#1 Red.</b> Failed Save: 12d6 Fire damage. Successful Save: Half as much damage. Additional Effects: Nonmagical ranged attacks can't pass through this layer, which is destroyed if it takes at least 25 Cold damage.\n<b>#2 Orange.</b> Failed Save: 12d6 Acid damage. Successful Save: Half as much damage. Additional Effects: Magical ranged attacks can't pass through this layer, which is destroyed by a strong wind (such as the one created by Gust of Wind).\n<b>#3 Yellow.</b> Failed Save: 12d6 Lightning damage. Successful Save: Half as much damage. Additional Effects: The layer is destroyed if it takes at least 60 Force damage.\n<b>#4 Green.</b> Failed Save: 12d6 Poison damage. Successful Save: Half as much damage. Additional Effects: A Passwall spell, or another spell of equal or greater level that can open a portal on a solid surface, destroys this layer.\n<b>#5 Blue.</b> Failed Save: 12d6 Cold damage. Successful Save: Half as much damage. Additional Effects: The layer is destroyed if it takes at least 25 Fire damage.\n<b>#6 Indigo.</b> Failed Save: The target has the Restrained condition and makes a Constitution saving throw at the end of each of its turns. If it successfully saves three times, the condition ends. If it fails three times, it has the Petrified condition until it is freed by an effect like the Greater Restoration spell. The successes and failures needn't be consecutive; keep track of both until the target collects three of a kind. Additional Effects: Spells can't be cast through this layer, which is destroyed by Bright Light shed by the Daylight spell.\n<b>#7 Violet.</b> Failed Save: The target has the Blinded condition and makes a Wisdom saving throw at the start of your next turn. On a successful save, the condition ends. On a failed save, the condition ends, and the creature teleports to another plane of existence (DM's choice). Additional Effects: This layer is destroyed by Dispel Magic.",
+        "challengeType": ["savingThrow"],
+        "savingThrowType": "constitution",
+        "type": ["debuff", "damage"],
+        "debuff": {
+            "calculation": [
+                {
+                    "type": "static",
+                    "value": "Creature is subjected to the effects of each active wall."
+                }
+            ]
+        },
+        "resources": [
+            {
+                "name": "redLayer",
+                "displayName": "Red Layer",
+                "uses": 1
+            },
+            {
+                "name": "orangeLayer",
+                "displayName": "Orange Layer",
+                "uses": 1
+            },
+            {
+                "name": "yellowLayer",
+                "displayName": "Yellow Layer",
+                "uses": 1
+            },
+            {
+                "name": "greenLayer",
+                "displayName": "Green Layer",
+                "uses": 1
+            },
+            {
+                "name": "blueLayer",
+                "displayName": "Blue Layer",
+                "uses": 1
+            },
+            {
+                "name": "indigoLayer",
+                "displayName": "Indigo Layer",
+                "uses": 1
+            },
+            {
+                "name": "violetLayer",
+                "displayName": "Violet Layer",
+                "uses": 1
+            }
+        ]
     }
 ]

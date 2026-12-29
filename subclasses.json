@@ -816,6 +816,19 @@
                         }
                     ]
                 }
+            },
+            {
+                "classLevel": 15,
+                "name": "Emissary of Redemption",
+                "description": "At 20th level, you become an avatar of peace, which gives you two benefits:\n - You have resistance to all damage dealt by other creatures (their attacks, spells, and other effects).\n - Whenever a creature hits you with an attack, it takes radiant damage equal to half the damage you take from the attack.\nIf you attack a creature, cast a spell on it, or deal damage to it by any means but this feature, neither benefit works against that creature until you finish a long rest.",
+                "healthMenuAddendum": {
+                    "calculation": [
+                        {
+                            "type": "static",
+                            "value": "<b>Emissary of Redemption.</b> You have resistance to all damage dealt by other creatures (their attacks, spells, and other effects). Whenever a creature hits you with an attack, it takes radiant damage equal to half the damage you take from the attack.\nIf you attack a creature, cast a spell on it, or deal damage to it by any means but this feature, neither benefit works against that creature until you finish a long rest."
+                        }
+                    ]
+                }
             }
         ]
     },
