@@ -6204,16 +6204,9 @@
             ]
         },
         "damage": {
-            "calculation": [
+            "alternateDamage": [
                 {
-                    "type": "if-then",
-                    "if": [
-                        {
-                            "type": "parameter",
-                            "propertyPath": "playerConfigForObject.remainingResources.redLayer"
-                        }
-                    ],
-                    "then": [
+                    "calculation": [
                         {
                             "type": "dieRoll",
                             "value": 6,
@@ -6225,17 +6218,11 @@
                             ],
                             "diceType": "Fire"
                         }
-                    ]
+                    ],
+                    "description": "Red Layer Damage:"
                 },
                 {
-                    "type": "if-then",
-                    "if": [
-                        {
-                            "type": "parameter",
-                            "propertyPath": "playerConfigForObject.remainingResources.orangeLayer"
-                        }
-                    ],
-                    "then": [
+                    "calculation": [
                         {
                             "type": "dieRoll",
                             "value": 6,
@@ -6247,17 +6234,11 @@
                             ],
                             "diceType": "Acid"
                         }
-                    ]
+                    ],
+                    "description": "Orange Layer Damage:"
                 },
                 {
-                    "type": "if-then",
-                    "if": [
-                        {
-                            "type": "parameter",
-                            "propertyPath": "playerConfigForObject.remainingResources.yellowLayer"
-                        }
-                    ],
-                    "then": [
+                    "calculation": [
                         {
                             "type": "dieRoll",
                             "value": 6,
@@ -6269,17 +6250,11 @@
                             ],
                             "diceType": "Lightning"
                         }
-                    ]
+                    ],
+                    "description": "Yellow Layer Damage:"
                 },
                 {
-                    "type": "if-then",
-                    "if": [
-                        {
-                            "type": "parameter",
-                            "propertyPath": "playerConfigForObject.remainingResources.greenLayer"
-                        }
-                    ],
-                    "then": [
+                    "calculation": [
                         {
                             "type": "dieRoll",
                             "value": 6,
@@ -6291,17 +6266,11 @@
                             ],
                             "diceType": "Poison"
                         }
-                    ]
+                    ],
+                    "description": "Green Layer Damage:"
                 },
                 {
-                    "type": "if-then",
-                    "if": [
-                        {
-                            "type": "parameter",
-                            "propertyPath": "playerConfigForObject.remainingResources.blueLayer"
-                        }
-                    ],
-                    "then": [
+                    "calculation": [
                         {
                             "type": "dieRoll",
                             "value": 6,
@@ -6313,7 +6282,8 @@
                             ],
                             "diceType": "Cold"
                         }
-                    ]
+                    ],
+                    "description": "Blue Layer Damage:"
                 }
             ]
         },
