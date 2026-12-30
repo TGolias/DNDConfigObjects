@@ -6203,6 +6203,120 @@
                 }
             ]
         },
+        "damage": {
+            "calculation": [
+                {
+                    "type": "if-then",
+                    "if": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.remainingResources.redLayer"
+                        }
+                    ],
+                    "then": [
+                        {
+                            "type": "dieRoll",
+                            "value": 6,
+                            "multiplier": [
+                                {
+                                    "type": "static",
+                                    "value": 12
+                                }
+                            ],
+                            "diceType": "Fire"
+                        }
+                    ]
+                },
+                {
+                    "type": "if-then",
+                    "if": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.remainingResources.orangeLayer"
+                        }
+                    ],
+                    "then": [
+                        {
+                            "type": "dieRoll",
+                            "value": 6,
+                            "multiplier": [
+                                {
+                                    "type": "static",
+                                    "value": 12
+                                }
+                            ],
+                            "diceType": "Acid"
+                        }
+                    ]
+                },
+                {
+                    "type": "if-then",
+                    "if": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.remainingResources.yellowLayer"
+                        }
+                    ],
+                    "then": [
+                        {
+                            "type": "dieRoll",
+                            "value": 6,
+                            "multiplier": [
+                                {
+                                    "type": "static",
+                                    "value": 12
+                                }
+                            ],
+                            "diceType": "Lightning"
+                        }
+                    ]
+                },
+                {
+                    "type": "if-then",
+                    "if": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.remainingResources.greenLayer"
+                        }
+                    ],
+                    "then": [
+                        {
+                            "type": "dieRoll",
+                            "value": 6,
+                            "multiplier": [
+                                {
+                                    "type": "static",
+                                    "value": 12
+                                }
+                            ],
+                            "diceType": "Poison"
+                        }
+                    ]
+                },
+                {
+                    "type": "if-then",
+                    "if": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.remainingResources.blueLayer"
+                        }
+                    ],
+                    "then": [
+                        {
+                            "type": "dieRoll",
+                            "value": 6,
+                            "multiplier": [
+                                {
+                                    "type": "static",
+                                    "value": 12
+                                }
+                            ],
+                            "diceType": "Cold"
+                        }
+                    ]
+                }
+            ]
+        },
         "resources": [
             {
                 "name": "redLayer",
