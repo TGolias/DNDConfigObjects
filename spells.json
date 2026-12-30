@@ -3909,7 +3909,7 @@
                                         "multiplier": [
                                             {
                                                 "type": "parameter",
-                                                "propertyPath": "slotLevel",
+                                                "propertyPath": "playerConfigForObject.castAtLevel",
                                                 "dividedBy": [
                                                     {
                                                         "type": "static",
@@ -3947,7 +3947,7 @@
                                         "multiplier": [
                                             {
                                                 "type": "parameter",
-                                                "propertyPath": "slotLevel",
+                                                "propertyPath": "playerConfigForObject.castAtLevel",
                                                 "dividedBy": [
                                                     {
                                                         "type": "static",
@@ -3973,7 +3973,7 @@
                                         "multiplier": [
                                             {
                                                 "type": "parameter",
-                                                "propertyPath": "slotLevel",
+                                                "propertyPath": "playerConfigForObject.castAtLevel",
                                                 "dividedBy": [
                                                     {
                                                         "type": "static",
