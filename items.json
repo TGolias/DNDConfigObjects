@@ -280,6 +280,41 @@
         }
     },
     {
+        "name": "Automatic Rifle",
+        "type": "Weapon",
+        "weaponType": "Martial",
+        "weaponRange": "Ranged",
+        "range": {
+            "normal": 80,
+            "long": 240
+        },
+        "properties": ["Reload 30", "Burst Fire", "Misfire 3", "Two-Handed"],
+        "tags": ["Hunting Rifle", "Firearm", "Martial", "Ranged"],
+        "mastery": "Slow",
+        "rarity": "None",
+        "equippable": true,
+        "weight": 8,
+        "cost": {
+            "gold": 1000
+        },
+        "description": "Remember: no Russian.",
+        "damage": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 8,
+                    "multiplier": [
+                        {
+                            "type": "static",
+                            "value": 2
+                        }
+                    ],
+                    "diceType": "Piercing"
+                }
+            ]
+        }
+    },
+    {
         "name": "Backpack",
         "type": "Adventuring Gear",
         "rarity": "None",
@@ -4187,6 +4222,161 @@
         }
     },
     {
+        "name": "Lys's Book of Exalted Deeds",
+        "type": "Wondrous item",
+        "rarity": "Artifact",
+        "equippable": true,
+        "attunement": true,
+        "weight": 1,
+        "description": "<b>Sorcerous Mastery.</b> You gain a +3 bonus to spell attack rolls and to the saving throw DCs of your sorcerer spells.\n\n<b>Celestial Calm</b> While attuned to the book, you have Immunity to the Charmed and Frightened conditions and Resistance to Psychic damage.\n\n<b>Enlightened Magic.</b> After you spend the requisite amount of time reading and studying the book, any spell slot you expend to cast a spell on the cleric spell lose counts as a spell slot of one level higher.\n\n<b>Religious Teachings.</b> You gain proficieny in the Religion skill.\n\n<b>Minor Boon.</b> You are immune to the Poisoned condition.",
+        "aspects": {
+            "spellSaveDCBonus": {
+                "conditions": [
+                    {
+                        "type": "parameter",
+                        "propertyPath": "isSpell"
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.feature.name",
+                        "includes": [
+                            {
+                                "type": "static",
+                                "value": "Sorcerer"
+                            }
+                        ]
+                    }
+                ],
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": 3
+                    }
+                ]
+            },
+            "spellSaveDCAddendum": {
+                "conditions": [
+                    {
+                        "type": "parameter",
+                        "propertyPath": "isSpell"
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.feature.name",
+                        "includes": [
+                            {
+                                "type": "static",
+                                "value": "Sorcerer"
+                            }
+                        ]
+                    }
+                ],
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Lys's Book of Exalted Deeds.</b> The spell save DC of your Sorcerer spells increases by 3."
+                    }
+                ]
+            },
+            "spellAttackBonus": {
+                "conditions": [
+                    {
+                        "type": "parameter",
+                        "propertyPath": "isSpell"
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.feature.name",
+                        "includes": [
+                            {
+                                "type": "static",
+                                "value": "Sorcerer"
+                            }
+                        ]
+                    }
+                ],
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": 3
+                    }
+                ]
+            },
+            "spellAttackAddendum": {
+                "conditions": [
+                    {
+                        "type": "parameter",
+                        "propertyPath": "isSpell"
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.feature.name",
+                        "includes": [
+                            {
+                                "type": "static",
+                                "value": "Sorcerer"
+                            }
+                        ]
+                    }
+                ],
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Lys's Book of Exalted Deeds.</b> The spell attack bonus of your Sorcerer spells increases by 3."
+                    }
+                ]
+            },
+            "conditionImmunities": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": ["Charmed", "Frightened", "Poisoned"]
+                    }
+                ]
+            },
+            "resistances": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": ["Psychic"]
+                    }
+                ]
+            },
+            "spellSlotLevelIncrease": {
+                "conditions": [
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.level"
+                    },
+                    {
+                        "type": "parameter",
+                        "propertyPath": "spell.spellLists",
+                        "includes": [
+                            {
+                                "type": "static",
+                                "value": "Cleric"
+                            }
+                        ]
+                    }
+                ],
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": 1
+                    }
+                ]
+            },
+            "skillProficiencies": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": ["Religion"]
+                    }
+                ]
+            }
+        }
+    },
+    {
         "name": "Mace",
         "type": "Weapon",
         "weaponType": "Simple",
@@ -5142,7 +5332,7 @@
             ]
         },
         "weight": 5,
-        "description": "This shimmering mantle is woven from raw strands of the Weave itself, pulsating with shifting hues of the rainbow. As the wearer's power grows, the colors awaken, granting additional magical abilities.\n\n<b>Prismatic Unleashing.</b> As the sorcerer grows in power, they unlock the individual colors of the mantle. Each color grants a passive ability, but you can only use abilities of that color that you have activated. You can change the cloak's color once per day. Grey does not have any powers and is cosmetic.\n\nAbilities:\n\n<b>Black</b>\nPassive: You gain a +1 bonus to AC.\n\n<b>White</b>\nPassive: Your spell save DC and spell attack bonus each increase by +1.\n\n<b>Red</b> - Embers of the First Flame\nPassive: You gain resistance to fire damage.\nActive - Inferno Pulse: As part of your innate sorcery, you can ignite yourself in Spellfire. For the next minute, you shed bright light in a 30-foot radius and all your spell damage ignores resistance to fire and radiant damage.\n\n<b>Orange</b> - Emberflame's Rush\nPassive: You gain a +10 ft. bonus to your movement speed.\nActive - Spellfire Dash: As a reaction when hit by an attack, you can teleport up to 30 feet away and release a pulse of energy. Creatures within 20 feet of your previous location must make a Dexterity saving throw or be under the effect of the spell Faerie Fire.\n\n<b>Yellow</b> - Solar Ascendance\nPassive: You are immune to being blinded and can see through magical darkness up to 120 feet.\nActive - Radiant Surge: When a creature that you can see within 30 feet of yourself makes an attack roll, you can use your reaction to impose disadvantage on the attack roll, causing light to flare before the attacker before it hits or misses. An attacker that can't be blinded is immune to this feature. You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain all expended uses when you finish a long rest. You can also give the target of the triggering attack temporary hit points equal to 2d6 + your Charisma modifier.\n\n<b>Green</b> - Verdant Arcana\nPassive: You gain resistance to poison damage and the effects of exhaustion are reduced by one level.\nActive - Spellfire Bloom: Once per long rest, you can cast Heal (6th level, no material components).\n\n<b>Blue</b> - Aetherial Flow\nPassive: Your spellfire skill-tree charges increase by 3.\nActive - Spellfire Transcendence: Once per long rest, you can use a spellfire ability from the tree that an ally has unlocked even if you have not. This does not consume charges from either party to use.\n\n<b>Purple</b> - Arcane Rebirth\nPassive: Your Sorcery Points increase by 5.\nActive - Prismatic Rebirth: You regain an extra use of sorcerous restoration and gain temporary HP equal to half your sorcerer level rounded down when using sorcerous restoration.",
+        "description": "This shimmering mantle is woven from raw strands of the Weave itself, pulsating with shifting hues of the rainbow. As the wearer's power grows, the colors awaken, granting additional magical abilities.\n\n<b>Prismatic Unleashing.</b> As the sorcerer grows in power, they unlock the individual colors of the mantle. Each color grants a passive ability, but you can only use abilities of that color that you have activated. You can change the cloak's color once per day. Grey does not have any powers and is cosmetic.\n\nAbilities:\n\n<b>Black</b>\nPassive: You gain a +1 bonus to AC.\n\n<b>White</b>\nPassive: Your spell save DC and spell attack bonus each increase by +1.\n\n<b>Red</b> - Embers of the First Flame\nPassive: You gain resistance to fire damage.\nActive - Inferno Pulse: As part of your innate sorcery, you can ignite yourself in Spellfire. For the next minute, you shed bright light in a 30-foot radius and all your spell damage ignores resistance to fire and radiant damage.\n\n<b>Orange</b> - Emberflame's Rush\nPassive: You gain a +10 ft. bonus to your movement speed.\nActive - Spellfire Dash: As a reaction when hit by an attack, you can teleport up to 30 feet away and release a pulse of energy. Creatures within 20 feet of your previous location must make a Dexterity saving throw or be under the effect of the spell Faerie Fire.\n\n<b>Yellow</b> - Solar Ascendance\nPassive: You are immune to being blinded and can see through magical darkness up to 120 feet.\nActive - Radiant Surge: When a creature that you can see within 30 feet of yourself makes an attack roll, you can use your reaction to impose disadvantage on the attack roll, causing light to flare before the attacker before it hits or misses. An attacker that can't be blinded is immune to this feature. You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain all expended uses when you finish a long rest. You can also give the target of the triggering attack temporary hit points equal to 2d6 + your Charisma modifier.\n\n<b>Green</b> - Verdant Arcana\nPassive: You gain resistance to poison damage and the effects of exhaustion are reduced by one level.\nActive - Spellfire Bloom: Once per long rest, you can cast Heal (6th level, no material components).\n\n<b>Blue</b> - Aetherial Flow\nPassive: Your spellfire skill-tree charges increase by 3.\nActive - Spellfire Transcendence: Once per long rest, you can use a spellfire ability from the tree that an ally has unlocked even if you have not. This does not consume charges from either party to use.\n\n<b>Purple</b> - Arcane Rebirth\nPassive: Your Sorcery Points increase by 5.\nActive - Prismatic Rebirth: You regain an extra use of sorcerous restoration and gain temporary HP equal to half your sorcerer level rounded down when using sorcerous restoration.\n\n<b>Rainbow</b> - Apex of Spellfire\nPassive: You gain resistance to all damage from spells.\nActive - Prismatic Overload: When you activate innate sorcery, you can channel the full power of the Prismatic Mantle. For the next 1d4 rounds:\n - Your spells deal maximum damage instead of rolling.\n - You do not need to spend sorcery points for Metamagic.\nAfter this effect ends, you gain 2 levels of exhaustion.",
         "variables": [
             {
                 "name": "color",
@@ -5412,6 +5602,26 @@
                                                         "value": " when using sorcerous restoration."
                                                     }
                                                 ]
+                                            },
+                                            {
+                                                "if": [
+                                                    {
+                                                        "type": "parameter",
+                                                        "propertyPath": "userInput.mantleColor",
+                                                        "equals": [
+                                                            {
+                                                                "type": "static",
+                                                                "value": "Rainbow"
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "then": [
+                                                    {
+                                                        "type": "static",
+                                                        "value": "<b>Rainbow</b> - Apex of Spellfire\nPassive: You gain resistance to all damage from spells.\nActive - Prismatic Overload: When you activate innate sorcery, you can channel the full power of the Prismatic Mantle. For the next 1d4 rounds:\n - Your spells deal maximum damage instead of rolling.\n - You do not need to spend sorcery points for Metamagic.\nAfter this effect ends, you gain 2 levels of exhaustion."
+                                                    }
+                                                ]
                                             }
                                         ]
                                     }
@@ -5425,7 +5635,7 @@
                                     "values": [
                                         {
                                             "type": "static",
-                                            "value": ["Grey", "Black", "White", "Red", "Orange", "Yellow", "Green", "Blue", "Purple"]
+                                            "value": ["Grey", "Black", "White", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Rainbow"]
                                         }
                                     ]
                                 }
@@ -5702,6 +5912,89 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "name": "Apex of Spellfire",
+                    "conditions": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "playerConfigForObject.color",
+                            "equals": [
+                                {
+                                    "type": "static",
+                                    "value": "Rainbow"
+                                }
+                            ]
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "name": "Prismatic Overload",
+                            "actionTime": ["Free"],
+                            "actionCondition": "When you use Innate Sorcery.",
+                            "range": "Self",
+                            "duration": "1d4 rounds",
+                            "description": "When you activate Innate Sorcery, you can channel the full power of the Prismatic Mantle. For the next 1d4 rounds:\n - Your spells deal maximum damage instead of rolling.\n - You do not need to spend sorcery points for Metamagic.\nAfter this effect ends, you gain 2 levels of exhaustion.",
+                            "challengeType": [],
+                            "type": ["buff", "debuff"],
+                            "buff": {
+                                "calculation": [
+                                    {
+                                        "type": "static",
+                                        "value": "Your spells deal maximum damage instead of rolling and you do not need to spend sorcery points for Metamagic."
+                                    }
+                                ]
+                            },
+                            "debuff": {
+                                "calculation": [
+                                    {
+                                        "type": "static",
+                                        "value": "After this effect ends, you gain 2 levels of exhaustion."
+                                    }
+                                ]
+                            },
+                            "aspects": {
+                                "damageTransform": {
+                                    "conditions": [
+                                        {
+                                            "type": "parameter",
+                                            "propertyPath": "spell"
+                                        }
+                                    ],
+                                    "calculation": [
+                                        {
+                                            "type": "static",
+                                            "value": ["max"]
+                                        }
+                                    ]
+                                },
+                                "spellDamageAddendum": {
+                                    "calculation": [
+                                        {
+                                            "type": "static",
+                                            "value": "<b>Prismatic Mantle of Spellfire - Rainbow.</b> Your spells deal maximum damage instead of rolling."
+                                        }
+                                    ]
+                                },
+                                "freeMetamagic": {
+                                    "calculation": [
+                                        {
+                                            "type": "static",
+                                            "value": true
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "healthMenuAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Prismatic Mantle of Spellfire - Rainbow.</b> You gain resistance to all damage from spells."
+                            }
+                        ]
+                    }
                 }
             ],
             "armorClassBonus": {
@@ -6990,6 +7283,28 @@
                     "diceType": "Piercing"
                 }
             ]
+        }
+    },
+    {
+        "name": "Spreading Lies",
+        "type": "Template",
+        "templateOf": "Automatic Rifle",
+        "aspects": {
+            "weaponDamageAdditional": {
+                "calculation": [
+                    {
+                        "type": "dieRoll",
+                        "value": 8,
+                        "multiplier": [
+                            {
+                                "type": "static",
+                                "value": 1
+                            }
+                        ],
+                        "diceType": "Necrotic"
+                    }
+                ]
+            }
         }
     },
     {

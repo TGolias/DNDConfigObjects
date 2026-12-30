@@ -3472,6 +3472,60 @@
                 "feat": {
                     "restrictedTypes": []
                 }
+            },
+            {
+                "classLevel": 20,
+                "name": "Arcane Apotheosis",
+                "description": "While your Innate Sorcery feature is active, you can use one Metamagic option on each of your turns without spending Sorcery Points on it.",
+                "freeMetamagicUsesPerTurn": {
+                    "conditions": [
+                        {
+                            "type": "config",
+                            "propertyPath": "currentStatus"
+                        },
+                        {
+                            "type": "config",
+                            "propertyPath": "currentStatus.activeEffects"
+                        },
+                        {
+                            "type": "config",
+                            "propertyPath": "currentStatus.activeEffects.length"
+                        },
+                        {
+                            "type": "config",
+                            "propertyPath": "currentStatus.activeEffects",
+                            "itemParameterName": "activeEffect",
+                            "some": [
+                                {
+                                    "type": "parameter",
+                                    "propertyPath": "activeEffect.type",
+                                    "equals": [
+                                        {
+                                            "type": "static",
+                                            "value": "featureaction"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "parameter",
+                                    "propertyPath": "activeEffect.name",
+                                    "equals": [
+                                        {
+                                            "type": "static",
+                                            "value": "Innate Sorcery"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "calculation": [
+                        {
+                            "type": "static",
+                            "value": 1
+                        }
+                    ]
+                }
             }
         ]
     },

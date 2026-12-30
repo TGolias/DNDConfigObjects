@@ -6182,10 +6182,10 @@
         }
     },
     {
-        "name": "Prismatic Wall",
+        "name": "Prismatic Wall (Lys)",
         "level": 9,
         "school": "Abjuration",
-        "spellLists": ["Bard", "Wizard"],
+        "spellLists": ["Bard", "Sorcerer", "Wizard"],
         "castingTime": ["Action"],
         "range": 60,
         "components": ["V", "S"],
