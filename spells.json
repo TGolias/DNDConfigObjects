@@ -4091,7 +4091,8 @@
         "duration": "Up to 1 minute",
         "concentration": true,
         "description": "One creature that you can see within range must succeed on a Charisma saving throw or be transported to a harmless demiplane for the duration. While there, the target has the Incapacitated condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.\n\nIf the target is an Aberration, a Celestial, an Elemental, a Fey, or a Fiend, the target doesn't return if the spell lasts for 1 minute. The target is instead transported to a random location on a plane (DM's choice) associated with its creature type.\n\n<b>Using a Higher-Level Spell Slot.</b> You can target one additional creature for each spell slot level above 4.",
-        "challengeType": [],
+        "challengeType": ["savingThrow"],
+        "savingThrowType": "charisma",
         "type": ["debuff"],
         "debuff": {
             "calculation": [
@@ -4758,7 +4759,7 @@
         "components": ["V", "S"],
         "duration": "Up to 1 minute",
         "concentration": true,
-        "description": "You draw on the magic of the green dragonflight. For the duration, you gain the following benefits.\n\n<b>Healing Presence.</b> When you move within 5 feet of a creature, you can restore 5d4 Hit Points to that creature. A creature can regain these Hit Points only once per turn.<b>Wings.</b> You sprout spectral wings from your back if you don't already have wings. You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks.",
+        "description": "You draw on the magic of the green dragonflight. For the duration, you gain the following benefits.\n\n<b>Healing Presence.</b> When you move within 5 feet of a creature, you can restore 5d4 Hit Points to that creature. A creature can regain these Hit Points only once per turn.\n\n<b>Wings.</b> You sprout spectral wings from your back if you don't already have wings. You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks.",
         "challengeType": [],
         "type": ["healing"],
         "healing": {
@@ -4780,7 +4781,7 @@
                 "calculation": [
                     {
                         "type": "static",
-                        "value": "<b>Wings.</b> You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks."
+                        "value": "<b>Dream Flight.</b> You have a Fly Speed of 60 feet and can hover. In addition, your movement doesn't provoke Opportunity Attacks."
                     }
                 ]
             }
@@ -5115,7 +5116,7 @@
         "range": 90,
         "components": ["V", "S"],
         "duration": "Instantaneous",
-        "description": "You exhale a bolt of concentrated power at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 10d8 Force damage, and it takes a -2 penalty to AC until the start of your next turn as clinging frost makes the target's exterior brittle.<b>Using a Higher-Level Spell Slot.</b> The damage increases by 1d8 for each spell slot level above 5.",
+        "description": "You exhale a bolt of concentrated power at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 10d8 Force damage, and it takes a -2 penalty to AC until the start of your next turn as clinging frost makes the target's exterior brittle.\n\n<b>Using a Higher-Level Spell Slot.</b> The damage increases by 1d8 for each spell slot level above 5.",
         "challengeType": [],
         "type": ["damage", "debuff"],
         "damage": {

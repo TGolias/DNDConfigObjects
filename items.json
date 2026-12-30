@@ -3881,6 +3881,29 @@
         "description": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to O until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
     },
     {
+        "name": "Inheritance",
+        "type": "Template",
+        "description": "Formerly known as 'Spreading Lies' when owned by Boomer Francina. The name 'Inheritance' is now magically etched on it.",
+        "templateOf": "Automatic Rifle",
+        "aspects": {
+            "weaponDamageAdditional": {
+                "calculation": [
+                    {
+                        "type": "dieRoll",
+                        "value": 8,
+                        "multiplier": [
+                            {
+                                "type": "static",
+                                "value": 1
+                            }
+                        ],
+                        "diceType": "Necrotic"
+                    }
+                ]
+            }
+        }
+    },
+    {
         "name": "Iron Golem's Might",
         "type": "Potion",
         "rarity": "Uncommon",
@@ -5986,15 +6009,7 @@
                                 }
                             }
                         }
-                    ],
-                    "healthMenuAddendum": {
-                        "calculation": [
-                            {
-                                "type": "static",
-                                "value": "<b>Prismatic Mantle of Spellfire - Rainbow.</b> You gain resistance to all damage from spells."
-                            }
-                        ]
-                    }
+                    ]
                 }
             ],
             "armorClassBonus": {
@@ -6475,20 +6490,68 @@
             "healthMenuAddendum": {
                 "conditions": [
                     {
-                        "type": "parameter",
-                        "propertyPath": "playerConfigForObject.color",
-                        "equals": [
-                            {
-                                "type": "static",
-                                "value": "Green"
-                            }
+                        "type": "or",
+                        "values": [
+                            [
+                                {
+                                    "type": "parameter",
+                                    "propertyPath": "playerConfigForObject.color",
+                                    "equals": [
+                                        {
+                                            "type": "static",
+                                            "value": "Green"
+                                        }
+                                    ]
+                                }
+                            ],
+                            [
+                                {
+                                    "type": "parameter",
+                                    "propertyPath": "playerConfigForObject.color",
+                                    "equals": [
+                                        {
+                                            "type": "static",
+                                            "value": "Rainbow"
+                                        }
+                                    ]
+                                }
+                            ]
                         ]
                     }
                 ],
                 "calculation": [
                     {
-                        "type": "static",
-                        "value": "<b>Prismatic Mantle of Spellfire - Green.</b> The effects of exhaustion are reduced by one level."
+                        "type": "multiple-if",
+                        "cases": [
+                            {
+                                "if": [
+                                    {
+                                        "type": "parameter",
+                                        "propertyPath": "playerConfigForObject.color",
+                                        "equals": [
+                                            {
+                                                "type": "static",
+                                                "value": "Green"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "then": [
+                                    {
+                                        "type": "static",
+                                        "value": "<b>Prismatic Mantle of Spellfire - Green.</b> The effects of exhaustion are reduced by one level."
+                                    }
+                                ]
+                            },
+                            {
+                                "then": [
+                                    {
+                                        "type": "static",
+                                        "value": "<b>Prismatic Mantle of Spellfire - Rainbow.</b> You gain resistance to all damage from spells."
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 ]
             },
@@ -7283,29 +7346,6 @@
                     "diceType": "Piercing"
                 }
             ]
-        }
-    },
-    {
-        "name": "Inheritance",
-        "type": "Template",
-        "description": "Formerly known as 'Spreading Lies' when owned by Boomer Francina. The name 'Inheritance' is now magically etched on it.",
-        "templateOf": "Automatic Rifle",
-        "aspects": {
-            "weaponDamageAdditional": {
-                "calculation": [
-                    {
-                        "type": "dieRoll",
-                        "value": 8,
-                        "multiplier": [
-                            {
-                                "type": "static",
-                                "value": 1
-                            }
-                        ],
-                        "diceType": "Necrotic"
-                    }
-                ]
-            }
         }
     },
     {
