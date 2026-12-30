@@ -7286,8 +7286,9 @@
         }
     },
     {
-        "name": "Spreading Lies",
+        "name": "Inheritance",
         "type": "Template",
+        "description": "Formerly known as 'Spreading Lies' when owned by Boomer Francina. The name 'Inheritance' is now magically etched on it.",
         "templateOf": "Automatic Rifle",
         "aspects": {
             "weaponDamageAdditional": {
@@ -7786,6 +7787,14 @@
                 }
             ]
         }
+    },
+    {
+        "name": "Watch of Desire",
+        "type": "Wondrous item",
+        "rarity": "Rare",
+        "equippable": true,
+        "weight": 0,
+        "description": "A watch that points to the whatever the heart of the owner disires. What does your heart desire?"
     },
     {
         "name": "Weapon +1",
