@@ -1005,6 +1005,10 @@
         ]
     },
     {
+        "name": "Max Damage on Crit Die Rolls",
+        "maxDamageForCritDieRolls": true
+    },
+    {
         "name": "Spellscar",
         "userInput": [
             {
