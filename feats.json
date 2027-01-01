@@ -171,6 +171,96 @@
         }
     },
     {
+        "name": "Boon of Combat Prowess",
+        "type": "Epic Boon",
+        "prerequisites": [
+            {
+                "type": "config",
+                "propertyPath": "level",
+                "greaterThanOrEqualTo": [
+                    {
+                        "type": "static",
+                        "value": 19
+                    }
+                ]
+            }
+        ],
+        "aspects": {
+            "features": [
+                {
+                    "name": "Boon of Combat Prowess",
+                    "description": "<b>Peerless Aim.</b> When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn.",
+                    "weaponAttackAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Boon of Combat Prowess.</b> When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+                            }
+                        ]
+                    },
+                    "unarmedAttackAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Boon of Combat Prowess.</b> When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+                            }
+                        ]
+                    },
+                    "basicAttacksMenuAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Boon of Combat Prowess.</b> When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "choices": [
+            {
+                "property": "additionalStatIncrease",
+                "description": "+1 Stat Increase:",
+                "optionsSource": "CUSTOM",
+                "optionDisplayProperty": "name",
+                "choiceToAttributesMapping": {
+                    "strength": "strength",
+                    "dexterity": "dexterity",
+                    "constitution": "constitution",
+                    "intelligence": "intelligence",
+                    "wisdom": "wisdom",
+                    "charisma": "charisma"
+                },
+                "options": [
+                    {
+                        "name": "Strength",
+                        "strength": 1
+                    },
+                    {
+                        "name": "Dexterity",
+                        "dexterity": 1
+                    },
+                    {
+                        "name": "Constitution",
+                        "constitution": 1
+                    },
+                    {
+                        "name": "Intelligence",
+                        "intelligence": 1
+                    },
+                    {
+                        "name": "Wisdom",
+                        "wisdom": 1
+                    },
+                    {
+                        "name": "Charisma",
+                        "charisma": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "name": "Boon of the Bright Sun",
         "type": "Epic Boon",
         "prerequisites": [

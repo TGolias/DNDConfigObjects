@@ -1661,7 +1661,7 @@
                         "multiplier": [
                             {
                                 "type": "parameter",
-                                "propertyPath": "playerConfigForObject.castAtLevel"
+                                "propertyPath": ""
                             },
                             {
                                 "type": "static",
@@ -3813,6 +3813,20 @@
         ]
     },
     {
+        "name": "Speak with Dead",
+        "level": 2,
+        "school": "Illusion",
+        "spellLists": ["Bard", "Cleric", "Wizard"],
+        "castingTime": ["Action"],
+        "range": 10,
+        "components": ["V", "S", "M"],
+        "materialComponents": ["burning incense"],
+        "duration": "10 minutes",
+        "description": "You grant the semblance of life to a corpse of your choice within range, allowing it to answer questions you pose. The corpse must have a mouth, and this spell fails if the deceased creature was Undead when it died. The spell also fails if the corpse was the target of this spell within the past 10 days.\n\nUntil the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are antagonistic toward it or it recognizes you as an enemy. This spell doesn't return the creature's soul to its body, only its animating spirit. Thus, the corpse can't learn new information, doesn't comprehend anything that has happened since it died, and can't speculate about future events.",
+        "challengeType": [],
+        "type": []
+    },
+    {
         "name": "Spirit Shroud",
         "level": 3,
         "school": "Necromancy",
@@ -4115,6 +4129,89 @@
         ]
     },
     {
+        "name": "Conjure Minor Elementals",
+        "level": 4,
+        "school": "Conjuration",
+        "spellLists": ["Druid", "Wizard"],
+        "castingTime": ["Action"],
+        "range": "Self",
+        "components": ["V", "S"],
+        "concentration": true,
+        "duration": "Up to 10 minutes",
+        "description": "You conjure spirits from the Elemental Planes that flit around you in a 15-foot Emanation for the duration. Until the spell ends, any attack you make deals an extra 2d8 damage when you hit a creature in the Emanation. This damage is Acid, Cold, Fire, or Lightning (your choice when you make the attack).\n\nIn addition, the ground in the Emanation is Difficult Terrain for your enemies.<b>Using a Higher-Level Spell Slot.</b> The damage increases by 1d8 for each spell slot level above 4.",
+        "challengeType": [],
+        "type": ["buff"],
+        "buff": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 8,
+                    "multiplier": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "slotLevel"
+                        },
+                        {
+                            "type": "static",
+                            "value": -2
+                        }
+                    ]
+                },
+                {
+                    "type": "static",
+                    "value": " extra Acid, Cold, Fire or Lightning damage when you hit a creature with an attack within 15 feet of you."
+                }
+            ]
+        },
+        "aspects": {
+            "weaponDamageAdditional": {
+                "calculation": [
+                    {
+                        "type": "dieRoll",
+                        "value": 8,
+                        "multiplier": [
+                            {
+                                "type": "parameter",
+                                "propertyPath": "playerConfigForObject.castAtLevel"
+                            },
+                            {
+                                "type": "static",
+                                "value": -2
+                            }
+                        ],
+                        "diceType": ["Acid", "Cold", "Fire", "Lightning"]
+                    }
+                ]
+            },
+            "allAttackAddendum": {
+                "calculation": [
+                    {
+                        "type": "static",
+                        "value": "<b>Conjure Minor Elementals.</b> Your attacks deal "
+                    },
+                    {
+                        "type": "dieRoll",
+                        "value": 8,
+                        "multiplier": [
+                            {
+                                "type": "parameter",
+                                "propertyPath": "playerConfigForObject.castAtLevel"
+                            },
+                            {
+                                "type": "static",
+                                "value": -2
+                            }
+                        ]
+                    },
+                    {
+                        "type": "static",
+                        "value": " extra Acid, Cold, Fire or Lightning damage when hitting a creature within 15 feet of you."
+                    }
+                ]
+            }
+        }
+    },
+    {
         "name": "Death Ward",
         "level": 4,
         "school": "Abjuration",
@@ -4415,6 +4512,48 @@
                 ]
             }
         ]
+    },
+    {
+        "name": "Gravity Sinkhole",
+        "level": 4,
+        "school": "Evocation",
+        "spellLists": ["Wizard"],
+        "castingTime": ["Action"],
+        "range": 120,
+        "components": ["V", "S", "M"],
+        "materialComponents": ["a black marble"],
+        "duration": "Instantaneous",
+        "description": "A 20-foot-radius sphere of crushing force forms at a point you can see within range and tugs at the creatures there. Each creature in the sphere must make a Constitution saving throw. On a failed save, the creature takes 5d10 force damage, and is pulled in a straight line toward the center of the sphere, ending in an unoccupied space as close to the center as possible (even if that space is in the air). On a successful save, the creature takes half as much damage and isn't pulled.\n\n<b>At Higher Levels.</b> When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th.",
+        "challengeType": ["savingThrow"],
+        "savingThrowType": "dexterity",
+        "type": ["damage", "debuff"],
+        "damage": {
+            "calculation": [
+                {
+                    "type": "dieRoll",
+                    "value": 10,
+                    "multiplier": [
+                        {
+                            "type": "parameter",
+                            "propertyPath": "slotLevel"
+                        },
+                        {
+                            "type": "static",
+                            "value": 1
+                        }
+                    ],
+                    "diceType": "Force"
+                }
+            ]
+        },
+        "debuff": {
+            "calculation": [
+                {
+                    "type": "static",
+                    "value": "On a failed save, pulled in a straight line to the center of the sphere."
+                }
+            ]
+        }
     },
     {
         "name": "Otiluke's Resilient Sphere",
@@ -5196,7 +5335,7 @@
         "range": 120,
         "components": ["V", "S", "M"],
         "materialComponents": ["a shard of glass"],
-        "duration": "up to 10 minutes",
+        "duration": "Up to 10 minutes",
         "concentration": true,
         "description": "An Invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a globe with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-by-10-foot panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch thick and lasts for the duration. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (you choose which side).\n\nNothing can physically pass through the wall. It is immune to all damage and can't be dispelled by Dispel Magic. A Disintegrate spell destroys the wall instantly, however. The wall also extends into the Ethereal Plane and blocks ethereal travel through the wall.",
         "challengeType": [],
@@ -5230,7 +5369,7 @@
         "range": 120,
         "components": ["V", "S", "M"],
         "materialComponents": ["a cube of granite"],
-        "duration": "up to 10 minutes",
+        "duration": "Up to 10 minutes",
         "concentration": true,
         "description": "A nonmagical wall of solid stone springs into existence at a point you choose within range. The wall is 6 inches thick and is composed of ten 10-foot-by-10-foot panels. Each panel must be contiguous with another panel. Alternatively, you can create 10-foot-by-20-foot panels that are only 3 inches thick.\n\nIf the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (you choose which side). If a creature would be surrounded on all sides by the wall (or the wall and another solid surface), that creature can make a Dexterity saving throw. On a success, it can use its Reaction to move up to its Speed so that it is no longer enclosed by the wall.\n\nThe wall can have any shape you desire, though it can't occupy the same space as a creature or object. The wall doesn't need to be vertical or rest on a firm foundation. It must, however, merge with and be solidly supported by existing stone. Thus, you can use this spell to bridge a chasm or create a ramp.\n\nIf you create a span greater than 20 feet in length, you must halve the size of each panel to create supports. You can crudely shape the wall to create battlements and the like.\n\nThe wall is an object made of stone that can be damaged and thus breached. Each panel has AC 15 and 30 Hit Points per inch of thickness, and it has Immunity to Poison and Psychic damage. Reducing a panel to 0 Hit Points destroys it and might cause connected panels to collapse at the DM's discretion.\n\nIf you maintain your Concentration on this spell for its full duration, the wall becomes permanent and can't be dispelled. Otherwise, the wall disappears when the spell ends.",
         "challengeType": ["savingThrow"],
