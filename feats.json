@@ -171,6 +171,91 @@
         }
     },
     {
+        "name": "Boon of Irresistible Offense",
+        "type": "Epic Boon",
+        "prerequisites": [
+            {
+                "type": "config",
+                "propertyPath": "level",
+                "greaterThanOrEqualTo": [
+                    {
+                        "type": "static",
+                        "value": 19
+                    }
+                ]
+            }
+        ],
+        "aspects": {
+            "features": [
+                {
+                    "name": "Boon of Irresistible Offense",
+                    "description": "<b>Overcome Defenses.</b> The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n<b>Overwhelming Strike.</b> When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage's type is the same as the attack's type.",
+                    "damageAddendum": {
+                        "calculation": [
+                            {
+                                "type": "static",
+                                "value": "<b>Boon of Irresistible Offense - Overcome Defenses.</b> The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n<b>Boon of Irresistible Offense - Overwhelming Strike.</b> When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to "
+                            },
+                            {
+                                "type": "if-then",
+                                "if": [
+                                    {
+                                        "type": "parameter",
+                                        "propertyPath": "playerConfigForObject.choices.additionalStatIncrease",
+                                        "equals": [
+                                            {
+                                                "type": "static",
+                                                "value": "Strength"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "then": [
+                                    {
+                                        "type": "aspect",
+                                        "value": "strength"
+                                    }
+                                ],
+                                "else": [
+                                    {
+                                        "type": "aspect",
+                                        "value": "dexterity"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "static",
+                                "value": ". The extra damage's type is the same as the attack's type."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "choices": [
+            {
+                "property": "additionalStatIncrease",
+                "description": "+1 Stat Increase:",
+                "optionsSource": "CUSTOM",
+                "optionDisplayProperty": "name",
+                "choiceToAttributesMapping": {
+                    "strength": "strength",
+                    "dexterity": "dexterity"
+                },
+                "options": [
+                    {
+                        "name": "Strength",
+                        "strength": 1
+                    },
+                    {
+                        "name": "Dexterity",
+                        "dexterity": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "name": "Boon of Combat Prowess",
         "type": "Epic Boon",
         "prerequisites": [
